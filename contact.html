@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Kunden Saree Shoppe - Get in Touch with Our Experts</title>
+    <meta name="description" content="Contact Kunden Saree Shoppe in Pune. Call Praveen Kundan (9371022225) or Ramesh Kundan (9665163182). Visit us at 1150, Bhawani Peth, Near Ramoshi Gate, Pune - 411002.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'accent': ['Cormorant Garamond', 'serif']
+                    },
+                    colors: {
+                        'primary': '#1BA89C',
+                        'primary-dark': '#0E8F83',
+                        'primary-light': '#E8F6F5',
+                        'charcoal': '#1A1A1A',
+                        'charcoal-light': '#333333',
+                        'cream': '#FAF9F6',
+                        'warm-gray': '#F5F3F0'
+                    },
+                    fontSize: {
+                        'hero': 'clamp(2.5rem, 5vw, 3.5rem)',
+                        'section': 'clamp(2rem, 4vw, 3rem)',
+                        'subtitle': 'clamp(1.1rem, 2vw, 1.3rem)'
+                    },
+                    letterSpacing: {
+                        'wide': '0.03em',
+                        'wider': '0.08em'
+                    },
+                    lineHeight: {
+                        'tight': '1.2',
+                        'relaxed': '1.75'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Premium Styles with #1BA89C theme */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .floating-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-title {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1BA89C, #0E8F83);
+            border-radius: 2px;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(27, 168, 156, 0.25);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(27, 168, 156, 0.35);
+        }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn-premium:hover::after {
+            left: 100%;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(27, 168, 156, 0.3);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(27, 168, 156, 0.4);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .contact-bg {
+            background: linear-gradient(135deg, rgba(250, 249, 246, 0.95), rgba(27, 168, 156, 0.1)),
+                        url('https://images.unsplash.com/photo-1558769132-cb1f41e55d5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid rgba(27, 168, 156, 0.08);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(27, 168, 156, 0.15);
+            border-color: rgba(27, 168, 156, 0.2);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .business-hours-section {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(27, 168, 156, 0.08);
+        }
+        
+        .form-input {
+            border: 2px solid #E5E7EB;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #1BA89C;
+            box-shadow: 0 0 0 3px rgba(27, 168, 156, 0.1);
+        }
+        
+        .phone-button {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(27, 168, 156, 0.2);
+        }
+        
+        .phone-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 168, 156, 0.3);
+        }
+        
+        .whatsapp-contact {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+        
+        .whatsapp-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        .email-button {
+            background: linear-gradient(135deg, #6B7280, #4B5563);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .email-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(27, 168, 156, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            color: #2C2C2C;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .mobile-menu a:hover {
+            background: rgba(27, 168, 156, 0.1);
+            color: #1BA89C;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .floating-nav {
+                padding: 0.75rem 0;
+            }
+            
+            .whatsapp-btn {
+                width: 56px;
+                height: 56px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .scroll-top {
+                bottom: 90px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .contact-bg {
+                background-attachment: scroll;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .btn-premium,
+            .phone-button,
+            .whatsapp-contact {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-body bg-white text-charcoal-light leading-relaxed">
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav fixed top-0 left-0 right-0 z-50 py-4" id="mainNav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
+                        <span class="text-white font-display font-bold text-lg">K</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-display font-bold text-charcoal">Kunden Saree Shoppe</h1>
+                        <span class="text-xs text-gray-500 tracking-wider">EST. 1948</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Home</a>
+                    <a href="products.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Collection</a>
+                    <a href="about.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Heritage</a>
+                    <a href="contact.html" class="text-primary font-semibold tracking-wide text-sm uppercase border-b-2 border-primary pb-1">Visit Us</a>
+                    <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                            class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition-all duration-300 font-medium text-sm tracking-wider">
+                        WhatsApp Inquiry
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-charcoal hover:text-primary p-2" onclick="toggleMobileMenu()">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden md:hidden mt-4" id="mobileMenu">
+                <a href="index.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Home</a>
+                <a href="products.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Collection</a>
+                <a href="about.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Heritage</a>
+                <a href="contact.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium bg-primary-light text-primary">Visit Us</a>
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="block w-full text-left py-4 px-4 bg-primary text-white hover:bg-primary-dark transition-colors font-medium">
+                    WhatsApp Inquiry
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-bg min-h-[80vh] flex items-center justify-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 py-20">
+            <div class="mb-8">
+                <span class="inline-block px-4 py-2 bg-primary-light text-primary rounded-full font-medium text-sm tracking-wider mb-6">
+                    CONNECT WITH US
+                </span>
+            </div>
+            
+            <h1 class="page-title font-display font-bold mb-6">
+                <span class="block text-hero">Get in Touch</span>
+            </h1>
+            
+            <p class="text-subtitle text-gray-700 mb-10 max-w-4xl mx-auto leading-relaxed">
+                Connect directly with our experts Praveen Kundan and Ramesh Kundan for personalized assistance in finding your perfect saree or suit. We're here to help with any questions, custom requirements, or styling advice.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="btn-premium text-white px-10 py-5 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                    <span>WhatsApp Consultation</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <a href="tel:+919371022225" 
+                   class="border-2 border-primary text-primary px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-primary hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-3">
+                    📞 Call Praveen Kundan
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-6">
+                    Direct Contact Channels
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Connect with us through multiple channels. Our team is always ready to assist you with your saree and suit requirements, providing expert guidance and personalized service.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Praveen Kundan Contact -->
+                <div class="contact-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-2 text-charcoal">Praveen Kundan</h3>
+                    <p class="text-gray-600 mb-6">Primary Contact & Design Expert</p>
+                    <div class="space-y-3">
+                        <a href="tel:+919371022225" class="phone-button w-full block">
+                            📞 +91 93710 22225
+                        </a>
+                        <button onclick="kundenPremium.openWhatsApp('', '', 'general')" class="whatsapp-contact w-full block">
+                            💬 Direct WhatsApp
+                        </button>
+                        <p class="text-xs text-gray-500 mt-4">Available 9 AM - 9 PM daily</p>
+                    </div>
+                </div>
+
+                <!-- Ramesh Kundan Contact -->
+                <div class="contact-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-2 text-charcoal">Ramesh Kundan</h3>
+                    <p class="text-gray-600 mb-6">Sales Director & Customer Relations</p>
+                    <div class="space-y-3">
+                        <a href="tel:+919665163182" class="phone-button w-full block">
+                            📞 +91 96651 63182
+                        </a>
+                        <button onclick="kundenPremium.openWhatsApp('', '', 'general')" class="whatsapp-contact w-full block">
+                            💬 Direct WhatsApp
+                        </button>
+                        <p class="text-xs text-gray-500 mt-4">Available 9 AM - 9 PM daily</p>
+                    </div>
+                </div>
+
+                <!-- Landline Contact -->
+                <div class="contact-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-2 text-charcoal">Store Landline</h3>
+                    <p class="text-gray-600 mb-6">Direct Store Connection</p>
+                    <div class="space-y-3">
+                        <a href="tel:+912026381354" class="phone-button w-full block">
+                            📞 020-26381354
+                        </a>
+                        <p class="text-sm text-gray-500">Store direct line</p>
+                        <p class="text-xs text-gray-500 mt-4">Available during business hours</p>
+                    </div>
+                </div>
+
+                <!-- Email Contact -->
+                <div class="contact-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-2 text-charcoal">Email Inquiries</h3>
+                    <p class="text-gray-600 mb-6">General & Wholesale Queries</p>
+                    <div class="space-y-3">
+                        <a href="mailto:info@kundensaree.com" class="email-button w-full block">
+                            ✉️ info@kundensaree.com
+                        </a>
+                        <p class="text-sm text-gray-500">For detailed inquiries</p>
+                        <p class="text-xs text-gray-500 mt-4">Response within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="py-24 bg-warm-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-on-scroll">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-8">
+                        Visit Our Heritage Store
+                    </h2>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-charcoal">Store Address</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    1150, Bhawani Peth,<br>
+                                    Near Ramoshi Gate,<br>
+                                    Pune - 411002,<br>
+                                    Maharashtra, India
+                                </p>
+                                <p class="text-sm text-gray-500 mt-2">📍 Pune's historic textile district</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-charcoal">Visit Timing</h3>
+                                <div class="text-gray-700 space-y-2">
+                                    <p><strong>Monday - Sunday:</strong> 9:00 AM - 9:00 PM</p>
+                                    <p><strong>Recommended Hours:</strong> 10:00 AM - 7:00 PM</p>
+                                    <p><strong>Holiday Schedule:</strong> Open on most festivals</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4-4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-charcoal">Key Landmarks</h3>
+                                <div class="text-gray-700 space-y-2">
+                                    <p>• Near Ramoshi Gate (5 minutes walk)</p>
+                                    <p>• Close to Bhawani Peth Bus Stop (2 minutes)</p>
+                                    <p>• 15 minutes from Pune Railway Station</p>
+                                    <p>• Ample street parking available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 space-y-4">
+                        <a href="https://maps.google.com/?q=1150+Bhawani+Peth+Pune+411002" target="_blank" 
+                           class="btn-premium text-white px-8 py-4 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                            📍 Get Directions on Maps
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                        <button onclick="kundenPremium.openWhatsApp('', '', 'directions')" 
+                                class="whatsapp-contact px-8 py-4 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3 ml-0 sm:ml-4">
+                            💬 Ask for Directions
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21l1.65-3.8a9 9 0 113.4 3.4L3 21z" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="map-container" id="map">
+                        <!-- Interactive map will be loaded here -->
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4 text-center">
+                        📍 Our heritage store located in the heart of Pune's textile district
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Hours Section -->
+    <section class="business-hours-section py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">
+                    When to Visit
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto leading-relaxed opacity-90">
+                    We're open seven days a week to serve you better. Plan your visit during our business hours for the best shopping experience with personalized attention.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-8">
+                        <h3 class="text-2xl font-display font-semibold mb-8">Weekly Schedule</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-4 border-b border-white border-opacity-20">
+                                <span class="font-medium text-lg">Monday - Friday</span>
+                                <span class="font-semibold">9:00 AM - 9:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-b border-white border-opacity-20">
+                                <span class="font-medium text-lg">Saturday</span>
+                                <span class="font-semibold">9:00 AM - 9:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4">
+                                <span class="font-medium text-lg">Sunday</span>
+                                <span class="font-semibold">9:00 AM - 9:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-4 bg-white/10 rounded-lg">
+                            <p class="text-sm">
+                                <strong>Note:</strong> We remain open on most public holidays. For specific holiday hours, please contact us in advance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8">
+                        <h3 class="text-2xl font-display font-semibold mb-8 text-charcoal">Optimal Visit Times</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-2">Morning Hours (10:00 AM - 12:00 PM)</h4>
+                                    <p class="text-gray-600 leading-relaxed">Perfect for personalized attention and detailed consultations with our experts. Store is freshly opened and ready to serve.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-2">Afternoon Hours (2:00 PM - 5:00 PM)</h4>
+                                    <p class="text-gray-600 leading-relaxed">Ideal for browsing our complete collection with ample time for selection. Natural lighting showcases fabric colors perfectly.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-2">Evening Hours (5:00 PM - 7:00 PM)</h4>
+                                    <p class="text-gray-600 leading-relaxed">Great for after-work visits with extended browsing time. Less crowded than peak hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-primary-light rounded-lg border border-primary">
+                            <p class="text-sm text-primary-dark font-medium">
+                                <strong>💡 Pro Tip:</strong> Weekday mornings (Tuesday-Thursday) are typically the least crowded, allowing for more personalized service and detailed consultations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Inquiry Form -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-6">
+                    Send Quick Inquiry
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Have a question about our products, need help with sizing, or want to inquire about custom orders? Send us a message and we'll respond promptly.
+                </p>
+            </div>
+            
+            <div class="contact-form p-8 md:p-12 animate-on-scroll">
+                <form id="inquiryForm" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-charcoal mb-3">Full Name *</label>
+                            <input type="text" id="name" name="name" required class="form-input w-full" placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-charcoal mb-3">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required class="form-input w-full" placeholder="Enter your WhatsApp number">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-charcoal mb-3">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input w-full" placeholder="Enter your email address (optional)">
+                    </div>
+                    
+                    <div>
+                        <label for="interest" class="block text-sm font-medium text-charcoal mb-3">I'm interested in</label>
+                        <select id="interest" name="interest" class="form-input w-full">
+                            <option value="">Select your area of interest</option>
+                            <option value="sarees">Traditional Sarees</option>
+                            <option value="suits">Designer Suits</option>
+                            <option value="custom">Custom Design Consultation</option>
+                            <option value="bulk">Bulk/Wholesale Order</option>
+                            <option value="visit">Store Visit Appointment</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-charcoal mb-3">Your Message *</label>
+                        <textarea id="message" name="message" rows="5" required class="form-input w-full" placeholder="Tell us about your requirements, questions, or specific needs..."></textarea>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-5">
+                        <button type="submit" class="btn-premium text-white px-10 py-4 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                            Send Inquiry
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                                class="whatsapp-contact px-10 py-4 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                            💬 Chat on WhatsApp
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21l1.65-3.8a9 9 0 113.4 3.4L3 21z" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <p class="text-sm text-gray-500 text-center mt-6">
+                        We typically respond within 1-2 hours during business hours. For urgent inquiries, please call us directly.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-charcoal to-black pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mx-auto mb-6">
+                    <span class="text-white font-display font-bold text-3xl">K</span>
+                </div>
+                <h3 class="text-3xl font-display font-bold text-white mb-4">Kunden Saree Shoppe</h3>
+                <p class="text-lg text-gray-300 mb-8">Premium Textiles Since 1948</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto mb-12">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Heritage Location</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            1150, Bhawani Peth,<br>
+                            Near Ramoshi Gate,<br>
+                            Pune - 411002, Maharashtra
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">📍 Pune's historic textile district</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Direct Contact</h4>
+                        <div class="space-y-3 text-gray-300 leading-relaxed">
+                            <p>Praveen Kundan: <span class="text-white font-medium">+91 93710 22225</span></p>
+                            <p>Ramesh Kundan: <span class="text-white font-medium">+91 96651 63182</span></p>
+                            <p>Store: <span class="text-white font-medium">020-26381354</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Visit Us</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            Monday - Sunday<br>
+                            9:00 AM - 9:00 PM
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">All days open • Extended hours</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-10">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Kunden Saree Shoppe. Preserving textile heritage since 1948. | Premium Poona Sarees & Suits
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-6">
+                        <a href="index.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a>
+                        <a href="products.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Products</a>
+                        <a href="about.html" class="text-gray-400 hover:text-primary transition-colors text-sm">About</a>
+                        <a href="contact.html" class="text-primary text-sm">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp" onclick="kundenPremium.openWhatsApp('', '', 'general')">
+        <div class="whatsapp-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21l1.65-3.8a9 9 0 113.4 3.4L3 21z" stroke="white" stroke-width="2"/>
+                <path d="M8 12h.01M12 12h.01M16 12h.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Kunden Premium Contact Application
+        const kundenPremium = {
+            init() {
+                this.setupScrollEffects();
+                this.setupAnimations();
+                this.setupEventListeners();
+                this.initMap();
+                this.setupForm();
+            },
+            
+            setupScrollEffects() {
+                let lastScroll = 0;
+                const nav = document.getElementById('mainNav');
+                const scrollTopBtn = document.getElementById('scrollTopBtn');
+                
+                window.addEventListener('scroll', () => {
+                    const currentScroll = window.pageYOffset;
+                    
+                    // Navigation scroll effect
+                    if (currentScroll > 100) {
+                        nav.classList.add('scrolled');
+                        if (currentScroll > lastScroll && currentScroll > 200) {
+                            nav.style.transform = 'translateY(-100%)';
+                        } else {
+                            nav.style.transform = 'translateY(0)';
+                        }
+                    } else {
+                        nav.classList.remove('scrolled');
+                        nav.style.transform = 'translateY(0)';
+                    }
+                    
+                    // Scroll to top button
+                    if (currentScroll > 500) {
+                        scrollTopBtn.classList.add('visible');
+                    } else {
+                        scrollTopBtn.classList.remove('visible');
+                    }
+                    
+                    lastScroll = currentScroll;
+                    
+                    // Animate on scroll
+                    this.animateOnScroll();
+                });
+                
+                // Scroll to top functionality
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            },
+            
+            setupAnimations() {
+                // Initialize animations on page load
+                setTimeout(() => {
+                    this.animateOnScroll();
+                }, 100);
+            },
+            
+            animateOnScroll() {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animate-in');
+                    }
+                });
+            },
+            
+            setupEventListeners() {
+                // Mobile menu toggle
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                
+                if (mobileMenuBtn && mobileMenu) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                        mobileMenuBtn.innerHTML = mobileMenu.classList.contains('hidden') ? 
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' :
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    });
+                }
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn') && mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    }
+                });
+            },
+            
+            initMap() {
+                try {
+                    // Initialize Leaflet map with exact coordinates for Bhawani Peth, Pune
+                    const map = L.map('map').setView([18.5175, 73.8749], 16);
+                    
+                    // Add OpenStreetMap tiles
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors',
+                        maxZoom: 19,
+                    }).addTo(map);
+                    
+                    // Custom marker icon
+                    const customIcon = L.divIcon({
+                        html: `<div style="background: linear-gradient(135deg, #1BA89C, #0E8F83); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border: 3px solid white; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">K</div>`,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40],
+                        className: 'custom-marker'
+                    });
+                    
+                    // Add marker for the store location
+                    const marker = L.marker([18.5175, 73.8749], { icon: customIcon }).addTo(map);
+                    
+                    marker.bindPopup(`
+                        <div style="text-align: center; padding: 10px; min-width: 200px;">
+                            <h3 style="margin: 0 0 10px 0; color: #1BA89C; font-weight: bold; font-family: 'Playfair Display', serif;">Kunden Saree Shoppe</h3>
+                            <p style="margin: 0 0 5px 0; font-size: 14px;">1150, Bhawani Peth</p>
+                            <p style="margin: 0 0 5px 0; font-size: 14px;">Near Ramoshi Gate</p>
+                            <p style="margin: 0 0 10px 0; font-size: 14px;">Pune - 411002</p>
+                            <p style="margin: 0; font-weight: bold; color: #1BA89C;">📞 +91 93710 22225</p>
+                            <a href="https://maps.google.com/?q=1150+Bhawani+Peth+Pune+411002" target="_blank" style="display: inline-block; margin-top: 10px; padding: 5px 10px; background: #1BA89C; color: white; text-decoration: none; border-radius: 5px; font-size: 12px;">
+                                Get Directions
+                            </a>
+                        </div>
+                    `);
+                    
+                    // Open popup by default on desktop
+                    if (window.innerWidth > 768) {
+                        marker.openPopup();
+                    }
+                    
+                } catch (error) {
+                    console.log('Map initialization error:', error);
+                    document.getElementById('map').innerHTML = `
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: #f5f5f5; border-radius: 1rem;">
+                            <div style="text-align: center; padding: 20px;">
+                                <p style="color: #666; margin-bottom: 10px;">Interactive map could not load.</p>
+                                <a href="https://maps.google.com/?q=1150+Bhawani+Peth+Pune+411002" target="_blank" style="color: #1BA89C; text-decoration: underline;">
+                                    View on Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            
+            setupForm() {
+                const form = document.getElementById('inquiryForm');
+                if (form) {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        
+                        // Get form data
+                        const formData = new FormData(form);
+                        const name = formData.get('name');
+                        const phone = formData.get('phone');
+                        const email = formData.get('email') || 'Not provided';
+                        const interest = formData.get('interest') || 'General inquiry';
+                        const message = formData.get('message');
+                        
+                        // Create WhatsApp message
+                        const whatsappMessage = `Hello Kunden Saree Shoppe,\n\nI'm ${name} (Phone: ${phone}, Email: ${email}).\nI'm interested in: ${interest}\n\nMessage: ${message}\n\nPlease contact me for further discussion. Thank you!`;
+                        
+                        // Open WhatsApp with pre-filled message
+                        this.openWhatsAppWithMessage(whatsappMessage);
+                        
+                        // Show success message
+                        this.showNotification('Thank you for your inquiry! Opening WhatsApp to send your message.', 'success');
+                    });
+                }
+            },
+            
+            showNotification(message, type = 'success') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transition-all duration-300 ${
+                    type === 'success' ? 'bg-green-100 text-green-800 border border-green-200' : 
+                    'bg-red-100 text-red-800 border border-red-200'
+                }`;
+                notification.textContent = message;
+                notification.style.maxWidth = '320px';
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 5 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(-20px)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 5000);
+            },
+            
+            openWhatsApp(productName = '', price = '', inquiryType = 'general') {
+                const phoneNumbers = ['9371022225', '9665163182'];
+                const currentHour = new Date().getHours();
+                const isBusinessHour = currentHour >= 9 && currentHour <= 21;
+                
+                let message = `Hello Kunden Saree Shoppe,\n\n`;
+                
+                if (inquiryType === 'directions') {
+                    message += `I need directions to your store at 1150, Bhawani Peth, Pune. Could you please provide directions from my location?\n\n`;
+                } else {
+                    message += `I was browsing your contact page and would like to connect with your team. `;
+                }
+                
+                if (productName && price) {
+                    message += `I'm interested in your "${productName}" (₹${price}). `;
+                }
+                
+                message += `Could you please assist me with more information?\n\nThank you!`;
+                
+                if (!isBusinessHour) {
+                    message += `\n\nNote: I understand it's outside business hours (9 AM - 9 PM).`;
+                }
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/91${phoneNumbers[0]}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+            },
+            
+            openWhatsAppWithMessage(message) {
+                const phoneNumbers = ['9371022225', '9665163182'];
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/91${phoneNumbers[0]}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+            }
+        };
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            kundenPremium.init();
+        });
+        
+        // Mobile menu function
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            } else {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            }
+        }
+    </script>
+</body>
+</html>

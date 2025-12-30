@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Sarees & Suits Collection - Kunden Saree Shoppe</title>
+    <meta name="description" content="Explore our complete collection of premium Poona Sarees & Suits. 30+ authentic designs including Paithani, Kanchipuram, Banarasi, and more. Contact Praveen Kundan (9371022225).">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'accent': ['Cormorant Garamond', 'serif']
+                    },
+                    colors: {
+                        'primary': '#1BA89C',
+                        'primary-dark': '#0E8F83',
+                        'primary-light': '#E8F6F5',
+                        'charcoal': '#1A1A1A',
+                        'charcoal-light': '#333333',
+                        'cream': '#FAF9F6',
+                        'warm-gray': '#F5F3F0',
+                        'sage': '#C1D8C3'
+                    },
+                    fontSize: {
+                        'hero': 'clamp(2.5rem, 5vw, 3.5rem)',
+                        'section': 'clamp(2rem, 4vw, 3rem)',
+                        'subtitle': 'clamp(1.1rem, 2vw, 1.3rem)'
+                    },
+                    letterSpacing: {
+                        'wide': '0.03em',
+                        'wider': '0.08em'
+                    },
+                    lineHeight: {
+                        'tight': '1.2',
+                        'relaxed': '1.75'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Premium Styles for Products Page */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .floating-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-title {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1BA89C, #0E8F83);
+            border-radius: 2px;
+        }
+        
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(27, 168, 156, 0.08);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(27, 168, 156, 0.15);
+            border-color: rgba(27, 168, 156, 0.2);
+        }
+        
+        .product-image {
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            z-index: 2;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(27, 168, 156, 0.25);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(27, 168, 156, 0.35);
+        }
+        
+        .buy-now-btn {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(27, 168, 156, 0.2);
+        }
+        
+        .buy-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 168, 156, 0.3);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+            border: 2px solid #1BA89C;
+            background: white;
+            color: #1BA89C;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(27, 168, 156, 0.1);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            box-shadow: 0 4px 15px rgba(27, 168, 156, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(27, 168, 156, 0.3);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(27, 168, 156, 0.4);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(27, 168, 156, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            color: #2C2C2C;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .mobile-menu a:hover {
+            background: rgba(27, 168, 156, 0.1);
+            color: #1BA89C;
+        }
+        
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            color: #1BA89C;
+        }
+        
+        .lightbox-title {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Product Categories */
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #E8F6F5;
+            color: #0E8F83;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .price-tag {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1BA89C;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .floating-nav {
+                padding: 0.75rem 0;
+            }
+            
+            .product-card {
+                margin-bottom: 1.5rem;
+            }
+            
+            .product-image {
+                height: 280px;
+            }
+            
+            .whatsapp-btn {
+                width: 56px;
+                height: 56px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .scroll-top {
+                bottom: 90px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+            }
+            
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .grid-cols-1 {
+                grid-template-columns: 1fr;
+            }
+            
+            .md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .lg\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .xl\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .product-image {
+                height: 240px;
+            }
+            
+            .btn-premium,
+            .buy-now-btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-body bg-white text-charcoal-light leading-relaxed">
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav fixed top-0 left-0 right-0 z-50 py-4" id="mainNav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
+                        <span class="text-white font-display font-bold text-lg">K</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-display font-bold text-charcoal">Kunden Saree Shoppe</h1>
+                        <span class="text-xs text-gray-500 tracking-wider">EST. 1948</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Home</a>
+                    <a href="products.html" class="text-primary font-semibold tracking-wide text-sm uppercase border-b-2 border-primary pb-1">Collection</a>
+                    <a href="about.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Heritage</a>
+                    <a href="contact.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Visit Us</a>
+                    <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                            class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition-all duration-300 font-medium text-sm tracking-wider">
+                        WhatsApp Inquiry
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-charcoal hover:text-primary p-2" onclick="toggleMobileMenu()">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden md:hidden mt-4" id="mobileMenu">
+                <a href="index.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Home</a>
+                <a href="products.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium bg-primary-light text-primary">Collection</a>
+                <a href="about.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Heritage</a>
+                <a href="contact.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Visit Us</a>
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="block w-full text-left py-4 px-4 bg-primary text-white hover:bg-primary-dark transition-colors font-medium">
+                    WhatsApp Inquiry
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-gradient-to-b from-white to-warm-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 bg-primary-light text-primary rounded-full font-medium text-sm tracking-wider mb-4">
+                    COMPLETE COLLECTION
+                </span>
+            </div>
+            
+            <h1 class="page-title font-display font-bold mb-6">
+                <span class="block text-hero">Premium Collection</span>
+            </h1>
+            
+            <p class="text-subtitle text-gray-700 max-w-3xl mx-auto mb-8 leading-relaxed">
+                Discover our exquisite range of authentic Poona Sarees & Suits, each crafted with traditional techniques and premium materials to ensure unmatched quality and elegance. Every piece tells a story of heritage.
+            </p>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="kundenPremium.filterProducts('all')" 
+                        class="filter-btn active px-6 py-3 rounded-full font-medium text-sm tracking-wide">
+                    All Products
+                </button>
+                <button onclick="kundenPremium.filterProducts('saree')" 
+                        class="filter-btn px-6 py-3 rounded-full font-medium text-sm tracking-wide">
+                    Premium Sarees
+                </button>
+                <button onclick="kundenPremium.filterProducts('suit')" 
+                        class="filter-btn px-6 py-3 rounded-full font-medium text-sm tracking-wide">
+                    Designer Suits
+                </button>
+                <button onclick="kundenPremium.filterProducts('poona')" 
+                        class="filter-btn px-6 py-3 rounded-full font-medium text-sm tracking-wide">
+                    Poona Specials
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Product 1: Paithani Silk Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree poona">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">POPULAR</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/drapedivaa.com/ba07df56d4632c71a7e456266013f96d5aaeea85.jpg" 
+                             alt="Paithani Silk Saree with Golden Border" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/drapedivaa.com/ba07df56d4632c71a7e456266013f96d5aaeea85.jpg', 'Paithani Silk Saree with Golden Border')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Paithani Silk Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Traditional Collection</span>
+                            <span class="category-badge">Poona Special</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Traditional Maharashtra Paithani with intricate golden zari border and peacock motifs. Perfect for weddings and special occasions.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹8,500</span>
+                                <span class="text-xs text-gray-500 block mt-1">Traditional Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Paithani Silk Saree with Golden Border', '8,500')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Kanchipuram Silk Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">PREMIUM</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.samyakk.com/2d86097ae80a3822e232fc7376971f7a9391b8d9.jpg" 
+                             alt="Kanchipuram Silk Saree Traditional" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/www.samyakk.com/2d86097ae80a3822e232fc7376971f7a9391b8d9.jpg', 'Kanchipuram Silk Saree Traditional')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Kanchipuram Silk Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Silk Collection</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Pure silk with traditional temple designs and rich golden borders. The queen of silk sarees, perfect for grand occasions.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹12,000</span>
+                                <span class="text-xs text-gray-500 block mt-1">Pure Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Kanchipuram Silk Saree Traditional', '12,000')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Banarasi Silk Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">BRIDAL</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/ik.imagekit.io/30cfca1e4281bd7ba73d78b5921d410abbf98bff.jpg" 
+                             alt="Banarasi Silk Saree Red" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/ik.imagekit.io/30cfca1e4281bd7ba73d78b5921d410abbf98bff.jpg', 'Banarasi Silk Saree Red')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Banarasi Silk Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Bridal Collection</span>
+                            <span class="category-badge">Heavy Work</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Exquisite Banarasi weaving with intricate floral patterns and silver zari work. A masterpiece for weddings and celebrations.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹15,000</span>
+                                <span class="text-xs text-gray-500 block mt-1">Banarasi Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Banarasi Silk Saree Red', '15,000')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Traditional Poona Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree poona">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">HERITAGE</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/i.pinimg.com/8397b6ab5487dfd50c647e3d644d882dd5997204.jpg" 
+                             alt="Traditional Poona Saree" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/i.pinimg.com/8397b6ab5487dfd50c647e3d644d882dd5997204.jpg', 'Traditional Poona Saree')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Traditional Poona Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Poona Special</span>
+                            <span class="category-badge">Heritage Collection</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Authentic Pune-style saree with traditional Maharashtrian patterns. Celebrating our heritage with every thread.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹6,500</span>
+                                <span class="text-xs text-gray-500 block mt-1">Cotton Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Traditional Poona Saree', '6,500')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Cotton Silk Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">EVERYDAY</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/3e20ebf8e6898977756632c4ddf6fa8ccf389d50.jpg" 
+                             alt="Cotton Silk Saree Elegant" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/3e20ebf8e6898977756632c4ddf6fa8ccf389d50.jpg', 'Cotton Silk Saree Elegant')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Cotton Silk Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Everyday Wear</span>
+                            <span class="category-badge">Comfort Collection</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Comfortable cotton-silk blend with elegant border work. Perfect for daily wear, office use, and casual gatherings.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹3,500</span>
+                                <span class="text-xs text-gray-500 block mt-1">Cotton Silk Blend</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Cotton Silk Saree Elegant', '3,500')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Designer Chiffon Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">PARTY</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.shopaccino.com/4970b4e0ec0057ab722cee0b953b5946c2276fea.jpg" 
+                             alt="Designer Chiffon Saree" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/cdn.shopaccino.com/4970b4e0ec0057ab722cee0b953b5946c2276fea.jpg', 'Designer Chiffon Saree')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Designer Chiffon Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Party Wear</span>
+                            <span class="category-badge">Designer Collection</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Lightweight chiffon with contemporary design elements. Perfect for parties, social events, and celebrations.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹4,200</span>
+                                <span class="text-xs text-gray-500 block mt-1">Premium Chiffon</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Designer Chiffon Saree', '4,200')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7: Bridal Silk Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">LUXURY</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/anyaonline.in/41a45b6d11551bb64558c33bd845df9be8be9d68.jpg" 
+                             alt="Bridal Silk Saree Premium" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/anyaonline.in/41a45b6d11551bb64558c33bd845df9be8be9d68.jpg', 'Bridal Silk Saree Premium')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Bridal Silk Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Bridal Collection</span>
+                            <span class="category-badge">Luxury Edition</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Premium bridal collection with heavy zari work and intricate embroidery. A statement piece for weddings and grand events.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹25,000</span>
+                                <span class="text-xs text-gray-500 block mt-1">Heavy Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Bridal Silk Saree Premium', '25,000')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8: Sambalpuri Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">HANDWOVEN</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.shopaccino.com/6b82ae1a0f6b8864d35339b4cb4339106be1f82a.jpg" 
+                             alt="Sambalpuri Saree Odisha" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/cdn.shopaccino.com/6b82ae1a0f6b8864d35339b4cb4339106be1f82a.jpg', 'Sambalpuri Saree Odisha')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Sambalpuri Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Handwoven</span>
+                            <span class="category-badge">Ikat Collection</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Handwoven ikat saree from Odisha with traditional tie-dye technique and vibrant colors. A testament to artisanal craftsmanship.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹5,800</span>
+                                <span class="text-xs text-gray-500 block mt-1">Handwoven Cotton</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Sambalpuri Saree Odisha', '5,800')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9: Designer Suit Set -->
+                <div class="product-item product-card animate-on-scroll" data-category="suit">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">SUIT SET</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/5.imimg.com/070095d8fb0d4c151b90451896bdcc91d0fae218.jpg" 
+                             alt="Designer Suit Set" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/5.imimg.com/070095d8fb0d4c151b90451896bdcc91d0fae218.jpg', 'Designer Suit Set')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Designer Suit Set</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Suits Collection</span>
+                            <span class="category-badge">Designer Wear</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Premium designer suit with intricate embroidery and modern silhouette. Perfect for weddings, parties, and formal occasions.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹12,500</span>
+                                <span class="text-xs text-gray-500 block mt-1">Designer Suit</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Designer Suit Set', '12,500')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10: Poona Suit -->
+                <div class="product-item product-card animate-on-scroll" data-category="suit poona">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">POONA STYLE</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/assets0.mirraw.com/056bb96e580c89f5ea07f2438fe2ec08b4bf2543.jpg" 
+                             alt="Poona Suit Traditional" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/assets0.mirraw.com/056bb96e580c89f5ea07f2438fe2ec08b4bf2543.jpg', 'Poona Suit Traditional')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Poona Suit Traditional</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Poona Special</span>
+                            <span class="category-badge">Traditional Wear</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Authentic Poona suit with traditional Maharashtrian patterns and comfortable cotton fabric. Perfect for everyday elegance.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹4,800</span>
+                                <span class="text-xs text-gray-500 block mt-1">Cotton Suit</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Poona Suit Traditional', '4,800')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11: Silk Lehenga -->
+                <div class="product-item product-card animate-on-scroll" data-category="suit">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">LEHENGA</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/fa682f1806b71cf2ab850c83fba29ef0b137d8fe.jpg" 
+                             alt="Silk Lehenga Set" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/fa682f1806b71cf2ab850c83fba29ef0b137d8fe.jpg', 'Silk Lehenga Set')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Silk Lehenga Set</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Bridal Collection</span>
+                            <span class="category-badge">Festive Wear</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Opulent silk lehenga with intricate embroidery and detailed work. Perfect for weddings, festivals, and grand celebrations.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹18,500</span>
+                                <span class="text-xs text-gray-500 block mt-1">Heavy Silk</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Silk Lehenga Set', '18,500')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12: Georgette Saree -->
+                <div class="product-item product-card animate-on-scroll" data-category="saree">
+                    <div class="relative overflow-hidden">
+                        <span class="product-tag">OFFICE WEAR</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/images.meesho.com/images/products/249958277/ahtgi_512.jpg" 
+                             alt="Georgette Saree Professional" 
+                             class="product-image w-full">
+                        <div class="product-overlay"></div>
+                        <button onclick="kundenPremium.openLightbox('https://kimi-web-img.moonshot.cn/img/images.meesho.com/images/products/249958277/ahtgi_512.jpg', 'Georgette Saree Professional')" 
+                                class="absolute top-5 right-5 bg-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg z-10">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-display font-semibold mb-2 text-charcoal">Georgette Saree</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="category-badge">Office Wear</span>
+                            <span class="category-badge">Professional</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Elegant georgette saree with subtle embroidery. Perfect for office wear, meetings, and professional settings.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="price-tag">₹3,800</span>
+                                <span class="text-xs text-gray-500 block mt-1">Premium Georgette</span>
+                            </div>
+                            <button onclick="kundenPremium.openWhatsApp('Georgette Saree Professional', '3,800')" 
+                                    class="buy-now-btn text-white px-5 py-2 rounded-full font-medium text-sm tracking-wide">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-20 animate-on-scroll">
+                <button class="btn-premium text-white px-10 py-4 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                    <span>Discover More Collections</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="py-24 bg-gradient-to-br from-primary to-primary-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">
+                Need Expert Guidance?
+            </h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto leading-relaxed opacity-90">
+                Our experts Praveen Kundan and Ramesh Kundan are dedicated to helping you find the perfect saree or suit for any occasion. Contact us for personalized recommendations and styling advice.
+            </p>
+            
+            <div class="max-w-md mx-auto mb-12 bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                <h3 class="text-2xl font-display font-semibold mb-6">Direct Contact</h3>
+                <div class="space-y-4">
+                    <a href="tel:+919371022225" class="block text-xl font-semibold hover:text-white transition-colors">
+                        📞 Praveen Kundan: +91 93710 22225
+                    </a>
+                    <a href="tel:+919665163182" class="block text-xl font-semibold hover:text-white transition-colors">
+                        📞 Ramesh Kundan: +91 96651 63182
+                    </a>
+                    <p class="text-sm opacity-75">Available: 9 AM - 9 PM daily</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="contact.html" 
+                   class="bg-white text-primary px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-gray-50 transition-all duration-300 shadow-lg">
+                    Visit Our Store
+                </a>
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="border-2 border-white text-white px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-white hover:text-primary transition-all duration-300">
+                    WhatsApp Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-charcoal to-black pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mx-auto mb-6">
+                    <span class="text-white font-display font-bold text-3xl">K</span>
+                </div>
+                <h3 class="text-3xl font-display font-bold text-white mb-4">Kunden Saree Shoppe</h3>
+                <p class="text-lg text-gray-300 mb-8">Premium Textiles Since 1948</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto mb-12">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Visit Our Heritage Store</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            1150, Bhawani Peth,<br>
+                            Near Ramoshi Gate,<br>
+                            Pune - 411002, Maharashtra
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">📍 Pune's historic textile district</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Contact Information</h4>
+                        <div class="space-y-3 text-gray-300 leading-relaxed">
+                            <p>Praveen Kundan: <span class="text-white font-medium">+91 93710 22225</span></p>
+                            <p>Ramesh Kundan: <span class="text-white font-medium">+91 96651 63182</span></p>
+                            <p>Store: <span class="text-white font-medium">020-26381354</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Business Hours</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            Monday - Sunday<br>
+                            9:00 AM - 9:00 PM
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">All days open</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-10">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Kunden Saree Shoppe. Preserving textile heritage since 1948. | Premium Poona Sarees & Suits
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-6">
+                        <a href="index.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a>
+                        <a href="products.html" class="text-primary text-sm">Products</a>
+                        <a href="about.html" class="text-gray-400 hover:text-primary transition-colors text-sm">About</a>
+                        <a href="contact.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp" onclick="kundenPremium.openWhatsApp('', '', 'general')">
+        <div class="whatsapp-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21l1.65-3.8a9 9 0 113.4 3.4L3 21z" stroke="white" stroke-width="2"/>
+                <path d="M8 12h.01M12 12h.01M16 12h.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Kunden Premium Products Application
+        const kundenPremium = {
+            init() {
+                this.setupScrollEffects();
+                this.setupAnimations();
+                this.setupEventListeners();
+                this.setupFilters();
+            },
+            
+            setupScrollEffects() {
+                let lastScroll = 0;
+                const nav = document.getElementById('mainNav');
+                const scrollTopBtn = document.getElementById('scrollTopBtn');
+                
+                window.addEventListener('scroll', () => {
+                    const currentScroll = window.pageYOffset;
+                    
+                    // Navigation scroll effect
+                    if (currentScroll > 100) {
+                        nav.classList.add('scrolled');
+                        if (currentScroll > lastScroll && currentScroll > 200) {
+                            nav.style.transform = 'translateY(-100%)';
+                        } else {
+                            nav.style.transform = 'translateY(0)';
+                        }
+                    } else {
+                        nav.classList.remove('scrolled');
+                        nav.style.transform = 'translateY(0)';
+                    }
+                    
+                    // Scroll to top button
+                    if (currentScroll > 500) {
+                        scrollTopBtn.classList.add('visible');
+                    } else {
+                        scrollTopBtn.classList.remove('visible');
+                    }
+                    
+                    lastScroll = currentScroll;
+                    
+                    // Animate on scroll
+                    this.animateOnScroll();
+                });
+                
+                // Scroll to top functionality
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            },
+            
+            setupAnimations() {
+                // Initialize animations on page load
+                setTimeout(() => {
+                    this.animateOnScroll();
+                }, 100);
+            },
+            
+            animateOnScroll() {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animate-in');
+                    }
+                });
+            },
+            
+            setupEventListeners() {
+                // Mobile menu toggle
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                
+                if (mobileMenuBtn && mobileMenu) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                        mobileMenuBtn.innerHTML = mobileMenu.classList.contains('hidden') ? 
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' :
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    });
+                }
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn') && mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    }
+                });
+            },
+            
+            setupFilters() {
+                // Filter buttons
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Remove active class from all buttons
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        // Add active class to clicked button
+                        button.classList.add('active');
+                    });
+                });
+            },
+            
+            filterProducts(category) {
+                const products = document.querySelectorAll('.product-item');
+                
+                products.forEach(product => {
+                    if (category === 'all' || product.dataset.category.includes(category)) {
+                        product.style.display = 'block';
+                        setTimeout(() => {
+                            product.style.opacity = '1';
+                            product.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        product.style.opacity = '0';
+                        product.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            product.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            },
+            
+            openWhatsApp(productName = '', price = '', inquiryType = 'general') {
+                const phoneNumbers = ['9371022225', '9665163182'];
+                const currentHour = new Date().getHours();
+                const isBusinessHour = currentHour >= 9 && currentHour <= 21;
+                
+                let message = `Hello Kunden Saree Shoppe,\n\n`;
+                
+                if (productName && price) {
+                    message += `I'm interested in your "${productName}" (₹${price}) from your product collection. `;
+                } else {
+                    message += `I'm browsing your product collection and would like more information. `;
+                }
+                
+                if (inquiryType === 'general') {
+                    message += `Could you please provide more details about availability, sizes, and customization options?\n\n`;
+                }
+                
+                message += `Thank you!`;
+                
+                if (!isBusinessHour) {
+                    message += `\n\nNote: I understand it's outside business hours (9 AM - 9 PM).`;
+                }
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/91${phoneNumbers[0]}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+            },
+            
+            openLightbox(imageUrl, title) {
+                // Create lightbox elements
+                const lightbox = document.createElement('div');
+                lightbox.className = 'lightbox';
+                lightbox.innerHTML = `
+                    <div class="lightbox-content relative max-w-4xl">
+                        <button class="lightbox-close" aria-label="Close">
+                            &times;
+                        </button>
+                        <img src="${imageUrl}" alt="${title}" class="lightbox-image">
+                        <h3 class="lightbox-title">${title}</h3>
+                    </div>
+                `;
+                
+                document.body.appendChild(lightbox);
+                document.body.style.overflow = 'hidden';
+                
+                // Show lightbox with animation
+                setTimeout(() => {
+                    lightbox.classList.add('active');
+                }, 10);
+                
+                // Close lightbox functionality
+                const closeBtn = lightbox.querySelector('.lightbox-close');
+                const closeLightbox = () => {
+                    lightbox.classList.remove('active');
+                    setTimeout(() => {
+                        document.body.removeChild(lightbox);
+                        document.body.style.overflow = '';
+                    }, 300);
+                };
+                
+                closeBtn.addEventListener('click', closeLightbox);
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+                
+                // Close with Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeLightbox();
+                });
+            }
+        };
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            kundenPremium.init();
+        });
+        
+        // Mobile menu function
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            } else {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            }
+        }
+    </script>
+</body>
+</html>

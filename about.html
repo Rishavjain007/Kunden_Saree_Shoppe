@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Kunden Saree Shoppe - Heritage & Craftsmanship Since 1948</title>
+    <meta name="description" content="Discover the rich heritage of Kunden Saree Shoppe, crafting premium Poona Sarees & Suits since 1948. Learn about our traditional manufacturing expertise and three generations of excellence.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'accent': ['Cormorant Garamond', 'serif']
+                    },
+                    colors: {
+                        'primary': '#1BA89C',
+                        'primary-dark': '#0E8F83',
+                        'primary-light': '#E8F6F5',
+                        'charcoal': '#1A1A1A',
+                        'charcoal-light': '#333333',
+                        'cream': '#FAF9F6',
+                        'warm-gray': '#F5F3F0'
+                    },
+                    fontSize: {
+                        'hero': 'clamp(2.5rem, 5vw, 3.5rem)',
+                        'section': 'clamp(2rem, 4vw, 3rem)',
+                        'subtitle': 'clamp(1.1rem, 2vw, 1.3rem)'
+                    },
+                    letterSpacing: {
+                        'wide': '0.03em',
+                        'wider': '0.08em'
+                    },
+                    lineHeight: {
+                        'tight': '1.2',
+                        'relaxed': '1.75'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Premium Styles with #1BA89C theme */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .floating-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-title {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1BA89C, #0E8F83);
+            border-radius: 2px;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(27, 168, 156, 0.25);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(27, 168, 156, 0.35);
+        }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn-premium:hover::after {
+            left: 100%;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: linear-gradient(135deg, #1BA89C, #0E8F83);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(27, 168, 156, 0.3);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(27, 168, 156, 0.4);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #1BA89C;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #1BA89C;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #1BA89C, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .parallax-bg {
+            background: linear-gradient(135deg, rgba(250, 249, 246, 0.95), rgba(27, 168, 156, 0.1)),
+                        url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1BA89C;
+        }
+        
+        .process-step {
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid rgba(27, 168, 156, 0.1);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(27, 168, 156, 0.15);
+            border-color: rgba(27, 168, 156, 0.2);
+        }
+        
+        .heritage-section {
+            background: linear-gradient(135deg, #FAF9F6 0%, #E8F6F5 100%);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border: 1px solid rgba(27, 168, 156, 0.08);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 15px 40px rgba(27, 168, 156, 0.15);
+            border-color: rgba(27, 168, 156, 0.2);
+        }
+        
+        .value-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(27, 168, 156, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(27, 168, 156, 0.1);
+            color: #2C2C2C;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .mobile-menu a:hover {
+            background: rgba(27, 168, 156, 0.1);
+            color: #1BA89C;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .floating-nav {
+                padding: 0.75rem 0;
+            }
+            
+            .whatsapp-btn {
+                width: 56px;
+                height: 56px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .scroll-top {
+                bottom: 90px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .btn-premium {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-body bg-white text-charcoal-light leading-relaxed">
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav fixed top-0 left-0 right-0 z-50 py-4" id="mainNav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
+                        <span class="text-white font-display font-bold text-lg">K</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-display font-bold text-charcoal">Kunden Saree Shoppe</h1>
+                        <span class="text-xs text-gray-500 tracking-wider">EST. 1948</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Home</a>
+                    <a href="products.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Collection</a>
+                    <a href="about.html" class="text-primary font-semibold tracking-wide text-sm uppercase border-b-2 border-primary pb-1">Heritage</a>
+                    <a href="contact.html" class="text-charcoal hover:text-primary transition-colors duration-300 font-medium tracking-wide text-sm uppercase">Visit Us</a>
+                    <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                            class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition-all duration-300 font-medium text-sm tracking-wider">
+                        WhatsApp Inquiry
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-charcoal hover:text-primary p-2" onclick="toggleMobileMenu()">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden md:hidden mt-4" id="mobileMenu">
+                <a href="index.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Home</a>
+                <a href="products.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Collection</a>
+                <a href="about.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium bg-primary-light text-primary">Heritage</a>
+                <a href="contact.html" class="block py-4 px-4 hover:bg-primary-light transition-colors border-b border-gray-100 font-medium">Visit Us</a>
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="block w-full text-left py-4 px-4 bg-primary text-white hover:bg-primary-dark transition-colors font-medium">
+                    WhatsApp Inquiry
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="parallax-bg min-h-[80vh] flex items-center justify-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 py-20">
+            <div class="mb-8">
+                <span class="inline-block px-4 py-2 bg-primary-light text-primary rounded-full font-medium text-sm tracking-wider mb-6">
+                    OUR STORY SINCE 1948
+                </span>
+            </div>
+            
+            <h1 class="page-title font-display font-bold mb-6">
+                <span class="block text-hero">Our Heritage</span>
+            </h1>
+            
+            <p class="text-subtitle text-gray-700 mb-10 max-w-4xl mx-auto leading-relaxed">
+                Three generations of dedication to the art of traditional textile craftsmanship, preserving the rich legacy of authentic Poona sarees and suits since 1948.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="products.html" 
+                   class="btn-premium text-white px-10 py-5 rounded-full font-semibold text-lg tracking-wide inline-flex items-center justify-center gap-3">
+                    <span>Explore Collection</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+                <a href="contact.html" 
+                   class="border-2 border-primary text-primary px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-primary hover:text-white transition-all duration-300">
+                    Visit Our Heritage Store
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-on-scroll">
+                    <span class="inline-block px-4 py-2 bg-primary-light text-primary rounded-full font-medium text-sm tracking-wider mb-6">
+                        OUR LEGACY
+                    </span>
+                    
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-8 leading-tight">
+                        A Legacy Woven in Time
+                    </h2>
+                    
+                    <div class="space-y-6 mb-10">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            The story of Kunden Saree Shoppe began in 1948 when our grandfather, inspired by the rich textile traditions of Pune, established our first workshop in the historic Bhawani Peth area. What started as a small family business has grown into a renowned name in traditional Indian textiles.
+                        </p>
+                        
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Located at 1150, Bhawani Peth, near the iconic Ramoshi Gate, our shop has become a landmark for those seeking authentic Poona sarees and suits. Over the past seven decades, we have perfected the art of combining traditional weaving techniques with contemporary designs.
+                        </p>
+                        
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Today, under the leadership of Praveen Kundan and Ramesh Kundan, we continue to uphold the values instilled by our forefathers: authenticity, quality, and personalized service. Every saree and suit in our collection is a testament to our heritage and craftsmanship.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="stats-counter text-4xl font-display font-bold mb-2" data-target="75">0</div>
+                            <div class="text-gray-600 font-medium">Years of Excellence</div>
+                        </div>
+                        <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="stats-counter text-4xl font-display font-bold mb-2" data-target="3">0</div>
+                            <div class="text-gray-600 font-medium">Generations</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll relative">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Heritage Craftsmanship" 
+                             class="w-full h-[600px] object-cover rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-8 rounded-2xl shadow-xl max-w-xs">
+                            <div class="text-4xl font-display font-bold text-primary mb-3">1948</div>
+                            <p class="text-gray-700 font-medium">The year our heritage began</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-24 heritage-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-6">
+                    Our Journey Through Time
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    From humble beginnings to becoming Pune's most trusted name in traditional textiles, our journey is marked by milestones of growth, innovation, and unwavering commitment to excellence.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-item mb-12 animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary mb-2 md:mb-0">1948 - The Foundation</h3>
+                            <span class="text-gray-500 font-medium">Foundation Year</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            Kunden Saree Shoppe was established in the heart of Pune's textile district. Our grandfather began with a small workshop specializing in traditional Poona sarees, using time-honored weaving techniques passed down through generations. The shop quickly gained recognition for its authentic craftsmanship and attention to detail.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12 animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary mb-2 md:mb-0">1960s - Expansion Era</h3>
+                            <span class="text-gray-500 font-medium">Growth Phase</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            The second generation expanded our collection to include Kanchipuram and Banarasi silk sarees, while maintaining our specialization in Poona textiles. We introduced new designs that blended traditional patterns with contemporary aesthetics, attracting a wider customer base from across Maharashtra.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12 animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary mb-2 md:mb-0">1980s - Innovation Phase</h3>
+                            <span class="text-gray-500 font-medium">Modernization</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            Embracing new technologies while preserving traditional techniques, we introduced computer-aided design systems to enhance our pattern creation process. This period saw the development of our signature collection, featuring unique combinations of traditional motifs with modern color palettes.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item mb-12 animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary mb-2 md:mb-0">2000s - Digital Transformation</h3>
+                            <span class="text-gray-500 font-medium">Technology Integration</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            The third generation, led by Praveen Kundan and Ramesh Kundan, brought the business into the digital age. We expanded our reach through online platforms while maintaining our commitment to personalized service. WhatsApp integration and digital catalogs made our collection accessible to customers worldwide.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate-on-scroll">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary mb-2 md:mb-0">Today - Excellence Continues</h3>
+                            <span class="text-gray-500 font-medium">Present Day</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            Today, Kunden Saree Shoppe stands as a testament to enduring quality and traditional craftsmanship. With over 75 years of experience, we continue to serve our customers with the same passion and dedication that has defined our family business for three generations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Process Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-6">
+                    Our Craftsmanship Process
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Every saree and suit that leaves our workshop is the result of meticulous attention to detail, traditional techniques, and the skilled hands of master craftsmen who have dedicated their lives to this ancient art.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="process-step rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-4 text-charcoal">Material Selection</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        We source only the finest quality silk, cotton, and synthetic fibers from trusted suppliers. Each material is carefully inspected for texture, durability, and color quality to ensure it meets our exacting standards.
+                    </p>
+                </div>
+                
+                <div class="process-step rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M9 11H1v3h8v3l3-5-3-5v4z"/>
+                            <path d="M22 12h-6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-4 text-charcoal">Design & Pattern</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Our master designers create intricate patterns inspired by traditional motifs, contemporary trends, and customer preferences. Each design is carefully planned to showcase the beauty of the fabric and the skill of our weavers.
+                    </p>
+                </div>
+                
+                <div class="process-step rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2v20"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-4 text-charcoal">Weaving Process</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Using traditional handlooms and time-honored techniques, our skilled weavers bring each design to life. The weaving process requires precision, patience, and years of experience to create the perfect texture and pattern.
+                    </p>
+                </div>
+                
+                <div class="process-step rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-4 text-charcoal">Quality Assurance</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Every finished piece undergoes rigorous quality inspection. We check for consistency in weaving, color accuracy, pattern alignment, and overall finish. Only products that meet our highest standards are approved for sale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-24 bg-gradient-to-br from-primary to-primary-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">
+                    Our Values & Commitment
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto leading-relaxed opacity-90">
+                    The principles that guide our business and define our relationship with customers, artisans, and the community we serve.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="value-card text-center p-8 rounded-2xl animate-on-scroll">
+                    <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-display font-semibold mb-6">Authenticity</h3>
+                    <p class="text-lg opacity-90 leading-relaxed">
+                        We are committed to preserving the authentic traditions of Indian textile craftsmanship. Every piece we create honors the legacy of our ancestors and the rich cultural heritage of Pune's textile industry.
+                    </p>
+                </div>
+                
+                <div class="value-card text-center p-8 rounded-2xl animate-on-scroll">
+                    <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-display font-semibold mb-6">Quality Excellence</h3>
+                    <p class="text-lg opacity-90 leading-relaxed">
+                        Quality is the cornerstone of our reputation. From material selection to final inspection, we maintain the highest standards to ensure that every customer receives a product that exceeds their expectations.
+                    </p>
+                </div>
+                
+                <div class="value-card text-center p-8 rounded-2xl animate-on-scroll">
+                    <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-display font-semibold mb-6">Community Commitment</h3>
+                    <p class="text-lg opacity-90 leading-relaxed">
+                        We believe in supporting our local community of artisans and weavers. By providing fair wages, training opportunities, and a supportive work environment, we help preserve traditional skills for future generations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-warm-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-charcoal mb-6">
+                    What Our Customers Say
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    The trust and satisfaction of our customers are our greatest achievements. Here's what they have to say about their experience with Kunden Saree Shoppe.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-charcoal">Sneha Patil</h4>
+                            <p class="text-gray-600 text-sm">Pune</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        "The Paithani saree I purchased for my wedding was absolutely beautiful. The quality of the silk and the intricacy of the zari work exceeded my expectations. Praveen ji's guidance in selecting the perfect design was invaluable."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ★★★★★
+                    </div>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">M</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-charcoal">Meera Deshpande</h4>
+                            <p class="text-gray-600 text-sm">Mumbai</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        "I've been buying sarees from Kunden Saree Shoppe for over 20 years. The consistency in quality and the authentic traditional designs keep me coming back. Their collection of Poona sarees is unmatched."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ★★★★★
+                    </div>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">A</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-charcoal">Anita Joshi</h4>
+                            <p class="text-gray-600 text-sm">Nagpur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        "The customer service at Kunden Saree Shoppe is exceptional. Ramesh ji took the time to understand my preferences and helped me find the perfect Kanchipuram saree for my daughter's engagement."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        ★★★★★
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="py-24 bg-gradient-to-b from-charcoal to-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">
+                Experience Our Heritage
+            </h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto leading-relaxed opacity-90">
+                Visit our store in Bhawani Peth, Pune, to experience the legacy of Kunden Saree Shoppe firsthand. Let us help you find the perfect saree or suit that connects you with three generations of textile excellence.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-2xl font-display font-semibold mb-6">Visit Our Heritage Store</h3>
+                    <div class="space-y-3 text-lg">
+                        <p>1150, Bhawani Peth</p>
+                        <p>Near Ramoshi Gate</p>
+                        <p>Pune - 411002</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-2xl font-display font-semibold mb-6">Contact Our Experts</h3>
+                    <div class="space-y-3 text-lg">
+                        <p>Praveen Kundan: +91 93710 22225</p>
+                        <p>Ramesh Kundan: +91 96651 63182</p>
+                        <p>Store: 020-26381354</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="contact.html" 
+                   class="bg-white text-primary px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-gray-50 transition-all duration-300 shadow-lg">
+                    Get Directions
+                </a>
+                <button onclick="kundenPremium.openWhatsApp('', '', 'general')" 
+                        class="border-2 border-white text-white px-10 py-5 rounded-full font-semibold text-lg tracking-wide hover:bg-white hover:text-primary transition-all duration-300">
+                    WhatsApp Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-charcoal to-black pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mx-auto mb-6">
+                    <span class="text-white font-display font-bold text-3xl">K</span>
+                </div>
+                <h3 class="text-3xl font-display font-bold text-white mb-4">Kunden Saree Shoppe</h3>
+                <p class="text-lg text-gray-300 mb-8">Premium Textiles Since 1948</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto mb-12">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Our Heritage Location</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            1150, Bhawani Peth,<br>
+                            Near Ramoshi Gate,<br>
+                            Pune - 411002, Maharashtra
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">📍 Pune's historic textile district</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Contact Information</h4>
+                        <div class="space-y-3 text-gray-300 leading-relaxed">
+                            <p>Praveen Kundan: <span class="text-white font-medium">+91 93710 22225</span></p>
+                            <p>Ramesh Kundan: <span class="text-white font-medium">+91 96651 63182</span></p>
+                            <p>Store: <span class="text-white font-medium">020-26381354</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <h4 class="font-semibold text-white mb-5 text-lg tracking-wide">Business Hours</h4>
+                        <p class="text-gray-300 leading-relaxed">
+                            Monday - Sunday<br>
+                            9:00 AM - 9:00 PM
+                        </p>
+                        <p class="text-gray-400 text-sm mt-4">All days open</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-10">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Kunden Saree Shoppe. Preserving textile heritage since 1948. | Premium Poona Sarees & Suits
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-6">
+                        <a href="index.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a>
+                        <a href="products.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Products</a>
+                        <a href="about.html" class="text-primary text-sm">About</a>
+                        <a href="contact.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp" onclick="kundenPremium.openWhatsApp('', '', 'general')">
+        <div class="whatsapp-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21l1.65-3.8a9 9 0 113.4 3.4L3 21z" stroke="white" stroke-width="2"/>
+                <path d="M8 12h.01M12 12h.01M16 12h.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Kunden Premium About Application
+        const kundenPremium = {
+            init() {
+                this.setupScrollEffects();
+                this.setupAnimations();
+                this.setupEventListeners();
+                this.setupCounterAnimation();
+            },
+            
+            setupScrollEffects() {
+                let lastScroll = 0;
+                const nav = document.getElementById('mainNav');
+                const scrollTopBtn = document.getElementById('scrollTopBtn');
+                
+                window.addEventListener('scroll', () => {
+                    const currentScroll = window.pageYOffset;
+                    
+                    // Navigation scroll effect
+                    if (currentScroll > 100) {
+                        nav.classList.add('scrolled');
+                        if (currentScroll > lastScroll && currentScroll > 200) {
+                            nav.style.transform = 'translateY(-100%)';
+                        } else {
+                            nav.style.transform = 'translateY(0)';
+                        }
+                    } else {
+                        nav.classList.remove('scrolled');
+                        nav.style.transform = 'translateY(0)';
+                    }
+                    
+                    // Scroll to top button
+                    if (currentScroll > 500) {
+                        scrollTopBtn.classList.add('visible');
+                    } else {
+                        scrollTopBtn.classList.remove('visible');
+                    }
+                    
+                    lastScroll = currentScroll;
+                    
+                    // Animate on scroll
+                    this.animateOnScroll();
+                });
+                
+                // Scroll to top functionality
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            },
+            
+            setupAnimations() {
+                // Initialize animations on page load
+                setTimeout(() => {
+                    this.animateOnScroll();
+                }, 100);
+            },
+            
+            animateOnScroll() {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animate-in');
+                    }
+                });
+            },
+            
+            setupEventListeners() {
+                // Mobile menu toggle
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                
+                if (mobileMenuBtn && mobileMenu) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                        mobileMenuBtn.innerHTML = mobileMenu.classList.contains('hidden') ? 
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' :
+                            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    });
+                }
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn') && mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    }
+                });
+            },
+            
+            setupCounterAnimation() {
+                const counters = document.querySelectorAll('.stats-counter');
+                
+                counters.forEach(counter => {
+                    if (counter.classList.contains('animated')) return;
+                    
+                    const target = parseInt(counter.dataset.target);
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                            counter.classList.add('animated');
+                        }
+                        counter.textContent = Math.floor(current) + (counter.textContent.includes('+') ? '+' : '');
+                    }, 16);
+                });
+            },
+            
+            openWhatsApp(productName = '', price = '', inquiryType = 'general') {
+                const phoneNumbers = ['9371022225', '9665163182'];
+                const currentHour = new Date().getHours();
+                const isBusinessHour = currentHour >= 9 && currentHour <= 21;
+                
+                let message = `Hello Kunden Saree Shoppe,\n\n`;
+                
+                if (productName && price) {
+                    message += `I'm interested in your "${productName}" (₹${price}). `;
+                } else {
+                    message += `I was browsing your about page and would like to learn more about your heritage and collection. `;
+                }
+                
+                if (inquiryType === 'general') {
+                    message += `Could you please provide more information about your traditional manufacturing process and current collection?\n\n`;
+                }
+                
+                message += `Thank you!`;
+                
+                if (!isBusinessHour) {
+                    message += `\n\nNote: I understand it's outside business hours (9 AM - 9 PM).`;
+                }
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/91${phoneNumbers[0]}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+            }
+        };
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            kundenPremium.init();
+        });
+        
+        // Mobile menu function
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            } else {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            }
+        }
+        
+        // Counter animation observer
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    kundenPremium.setupCounterAnimation();
+                }
+            });
+        });
+        
+        // Observe stats sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const statsSections = document.querySelectorAll('.stats-counter');
+            statsSections.forEach(counter => {
+                counterObserver.observe(counter.parentElement);
+            });
+        });
+    </script>
+</body>
+</html>
